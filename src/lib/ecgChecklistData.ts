@@ -427,3 +427,117 @@ export const LEAD_FINDING_OPTIONS = [
   { id: "epsilon_wave", label: "Epsilon wave (V1-V3)" },
   { id: "dagger_q_waves", label: "Dagger Q-waves (Inferior/Lateral)" },
 ];
+
+// ============= Brugada vs Wellens comparison =============
+
+export interface EcgPatternCompareColumn {
+  /** Checklist item id this column maps to */
+  itemId: string;
+  name: string;
+  tagline: string;
+  leads: string;
+  morphology: string;
+  points: string[];
+  takeaway: string;
+}
+
+export interface EcgPatternCompareRow {
+  feature: string;
+  left: string;
+  right: string;
+}
+
+export interface EcgPatternComparison {
+  id: string;
+  title: string;
+  subtitle: string;
+  caption: string;
+  left: EcgPatternCompareColumn;
+  right: EcgPatternCompareColumn;
+  rows: EcgPatternCompareRow[];
+}
+
+export const brugadaWellensComparison: EcgPatternComparison = {
+  id: "brugada_vs_wellens",
+  title: "Brugada vs Wellens",
+  subtitle: "ECG differences",
+  caption:
+    "Both patterns live in the right precordial leads, but they point at completely different diseases: an inherited channelopathy versus a critical coronary lesion.",
+  left: {
+    itemId: "brugada_type_1",
+    name: "Brugada Syndrome",
+    tagline: "A channelopathy with risk of ventricular arrhythmias and sudden cardiac death.",
+    leads: "V1-V3 (especially V1-V2)",
+    morphology: "Type 1 (classic)",
+    points: [
+      "Leads: V1-V3 (especially V1-V2)",
+      "Coved ST-segment elevation (at least 2 mm)",
+      "Negative T wave",
+      "Prominent J point / ST elevation in right precordial leads",
+      "Risk of ventricular arrhythmias and sudden cardiac death",
+    ],
+    takeaway: "V1-V2 ST elevation + coved pattern.",
+  },
+  right: {
+    itemId: "wellens_pattern",
+    name: "Wellens Syndrome",
+    tagline: "A marker of critical LAD disease and impending anterior MI.",
+    leads: "V2-V4 (sometimes V1-V6)",
+    morphology: "Type A (biphasic T wave) / Type B (deep inversion)",
+    points: [
+      "Leads: V2-V4 (sometimes V1-V6)",
+      "Deep T-wave inversion or biphasic T waves",
+      "Usually no significant ST elevation (minimal or none)",
+      "Strongly associated with critical LAD disease",
+      "Often seen after chest pain resolves (troponin normal or mildly elevated)",
+    ],
+    takeaway: "V2-V4 deep T inversion or biphasic T wave.",
+  },
+  rows: [
+    {
+      feature: "Underlying disease",
+      left: "Inherited sodium-channelopathy",
+      right: "Critical proximal LAD stenosis",
+    },
+    {
+      feature: "Key leads",
+      left: "V1-V3, especially V1-V2",
+      right: "V2-V4, sometimes V1-V6",
+    },
+    {
+      feature: "ST segment",
+      left: "Coved elevation at least 2 mm from the J point",
+      right: "Minimal or no ST elevation",
+    },
+    {
+      feature: "T wave",
+      left: "Inverted, following the descending coved ST",
+      right: "Deep symmetric inversion (Type B) or biphasic (Type A)",
+    },
+    {
+      feature: "Clinical context",
+      left: "Often asymptomatic; fever, alcohol or sodium-blocker unmasking",
+      right: "Chest pain already resolved; pain-free at the time of the ECG",
+    },
+    {
+      feature: "Troponin",
+      left: "Normal",
+      right: "Normal or minimally elevated",
+    },
+    {
+      feature: "Main risk",
+      left: "Polymorphic VT / VF and sudden cardiac death",
+      right: "Impending anterior MI",
+    },
+    {
+      feature: "Confirmatory step",
+      left: "High right-precordial lead placement; sodium-channel-blocker challenge",
+      right: "Urgent coronary angiography",
+    },
+    {
+      feature: "Do not",
+      left: "Do not dismiss a Type 1 pattern as an early-repolarization variant",
+      right: "Do not perform exercise stress testing before specialist review",
+    },
+  ],
+};

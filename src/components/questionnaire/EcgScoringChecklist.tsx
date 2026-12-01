@@ -9,9 +9,10 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { AlertTriangle, ShieldCheck, Activity, Info, Stethoscope, ArrowRightCircle, Link2, Calculator, FileText } from "lucide-react";
+import { AlertTriangle, ShieldCheck, Activity, Info, Stethoscope, ArrowRightCircle, Link2, Calculator, FileText, Scale } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import QTcCalculator from "./QTcCalculator";
+import brugadaWellensImage from "@/assets/brugada-vs-wellens.jpeg.asset.json";
 import {
   ecgChecklistItems,
   globalUrgentTriggers,
@@ -19,6 +20,7 @@ import {
   mapAbcdeSelectionToChecklist,
   analyzeMeasurements,
   LEAD_FINDING_OPTIONS,
+  brugadaWellensComparison,
 } from "@/lib/ecgChecklistData";
 import { cn } from "@/lib/utils";
 
@@ -497,6 +499,145 @@ const EcgScoringChecklist = ({ linkedAbcdeSelection, data, onUpdate }: EcgScorin
               </Card>
             </div>
           </div>
+
+          {/* Brugada vs Wellens comparison */}
+          <Accordion type="single" collapsible className="w-full">
+            <AccordionItem
+              value="brugada-wellens"
+              className="border border-primary/20 rounded-lg px-3 bg-primary/5"
+            >
+              <AccordionTrigger className="hover:no-underline py-3">
+                <div className="flex flex-col items-start text-left gap-1">
+                  <span className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-primary">
+                    <Scale className="h-4 w-4" />
+                    {brugadaWellensComparison.title} — {brugadaWellensComparison.subtitle}
+                  </span>
+                  <span className="text-[11px] font-normal normal-case text-muted-foreground leading-snug">
+                    Right-precordial patterns, opposite diseases: channelopathy vs critical LAD stenosis.
+                  </span>
+                </div>
+              </AccordionTrigger>
+              <AccordionContent className="pb-5 pt-2 space-y-4">
+                <div className="rounded-lg border border-primary/15 bg-background/60 p-2">
+                  <a
+                    href={brugadaWellensImage.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block"
+                    aria-label="Open Brugada vs Wellens comparison image full size"
+                  >
+                    <img
+                      src={brugadaWellensImage.url}
+                      alt="Brugada vs Wellens ECG differences: Type 1 coved ST elevation in V1-V3 versus biphasic or deeply inverted T waves in V2-V4"
+                      className="mx-auto max-h-[440px] w-auto rounded-md object-contain"
+                    />
+                  </a>
+                  <p className="mt-2 text-[11px] text-muted-foreground italic leading-snug text-center">
+                    {brugadaWellensComparison.caption}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {[brugadaWellensComparison.left, brugadaWellensComparison.right].map((col, idx) => {
+                    const isBrugada = idx === 0;
+                    return (
+                      <div
+                        key={col.itemId}
+                        className={cn(
+                          "rounded-lg border p-3 space-y-2",
+                          isBrugada
+                            ? "border-destructive/30 bg-destructive/5"
+                            : "border-primary/30 bg-primary/5"
+                        )}
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="min-w-0">
+                            <p
+                              className={cn(
+                                "text-xs font-extrabold uppercase tracking-wider",
+                                isBrugada ? "text-destructive" : "text-primary"
+                              )}
+                            >
+                              {col.name}
+                            </p>
+                            <p className="text-[11px] text-muted-foreground leading-snug">{col.tagline}</p>
+                          </div>
+                          <Badge
+                            variant="outline"
+                            className={cn(
+                              "text-[9px] h-4 py-0 shrink-0",
+                              isBrugada ? "border-destructive/30" : "border-primary/30"
+                            )}
+                          >
+                            {col.morphology}
+                          </Badge>
+                        </div>
+
+                        <div className="flex flex-wrap gap-1.5">
+                          <Badge variant="secondary" className="text-[9px] h-4 py-0 uppercase">
+                            Leads {col.leads}
+                          </Badge>
+                        </div>
+
+                        <ul className="list-disc pl-4 space-y-0.5">
+                          {col.points.map((p, i) => (
+                            <li key={i} className="text-[11px] text-muted-foreground leading-snug">
+                              {p}
+                            </li>
+                          ))}
+                        </ul>
+
+                        <div
+                          className={cn(
+                            "rounded-md border px-2 py-1.5",
+                            isBrugada ? "border-destructive/20 bg-destructive/10" : "border-primary/20 bg-primary/10"
+                          )}
+                        >
+                          <p className="text-[10px] font-bold uppercase tracking-wider opacity-80">Think</p>
+                          <p className="text-[11px] font-semibold leading-snug">{col.takeaway}</p>
+                        </div>
+
+                        <Button
+                          type="button"
+                          variant={selectedIds.has(col.itemId) ? "default" : "outline"}
+                          size="sm"
+                          className="w-full h-8 text-[11px]"
+                          onClick={() => toggleItem(col.itemId)}
+                        >
+                          {selectedIds.has(col.itemId) ? "Added to checklist" : "Add to checklist"}
+                        </Button>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="rounded-lg border border-primary/15 overflow-hidden">
+                  <div className="grid grid-cols-3 bg-muted/60 text-[10px] font-bold uppercase tracking-wider">
+                    <div className="px-2 py-1.5 text-muted-foreground">Feature</div>
+                    <div className="px-2 py-1.5 text-destructive border-l border-primary/10">
+                      {brugadaWellensComparison.left.name}
+                    </div>
+                    <div className="px-2 py-1.5 text-primary border-l border-primary/10">
+                      {brugadaWellensComparison.right.name}
+                    </div>
+                  </div>
+                  {brugadaWellensComparison.rows.map((row, i) => (
+                    <div
+                      key={row.feature}
+                      className={cn(
+                        "grid grid-cols-3 text-[11px] leading-snug",
+                        i % 2 === 1 ? "bg-muted/25" : "bg-transparent"
+                      )}
+                    >
+                      <div className="px-2 py-1.5 font-semibold text-muted-foreground">{row.feature}</div>
+                      <div className="px-2 py-1.5 border-l border-primary/10">{row.left}</div>
+                      <div className="px-2 py-1.5 border-l border-primary/10">{row.right}</div>
+                    </div>
+                  ))}
+                </div>
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
         </CardContent>
       </Card>
       
