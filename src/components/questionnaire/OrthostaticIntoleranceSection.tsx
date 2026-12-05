@@ -8,6 +8,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Separator } from "@/components/ui/separator";
 import { Info } from "lucide-react";
 import { ReferencePopup } from "@/components/ReferencePopup";
+import OrthostaticPotsScreening from "@/components/questionnaire/OrthostaticPotsScreening";
 
 interface OrthostaticIntoleranceSectionProps {
   data: any;
@@ -38,6 +39,8 @@ const OrthostaticIntoleranceSection = ({ data, onUpdate }: OrthostaticIntoleranc
           <strong>Definition:</strong> Orthostatic intolerance is defined as the presence of symptoms of cerebral hypoperfusion with standing and relief of symptoms by recumbency.
         </AlertDescription>
       </Alert>
+
+      <OrthostaticPotsScreening data={data} onUpdate={onUpdate} />
 
       <Card>
         <CardHeader>
