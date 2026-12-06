@@ -79,6 +79,8 @@ const LEAF_GROUP_MAP: Record<string, string> = {
   'subclavian-steal': 'investigations',
   'carotid-massage': 'investigations',
   'orthostatic-intolerance': 'investigations',
+  'oh': 'investigations',
+  'orthostatic-hypotension': 'investigations',
   'autonomic-testing': 'investigations',
   'differential-diagnosis-section': 'differential-diagnosis',
   'diagnostic-criteria': 'differential-diagnosis',
