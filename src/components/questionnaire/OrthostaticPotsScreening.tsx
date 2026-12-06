@@ -5,6 +5,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Activity, AlertTriangle, ClipboardList, Info, ShieldAlert } from "lucide-react";
+import potsManagementPathway from "@/assets/pots-management-pathway.jpeg.asset.json";
 import {
   OI_CLINICAL_PEARLS,
   OI_HEDS_ASSOCIATION,
@@ -460,6 +461,27 @@ const OrthostaticPotsScreening = ({ data, onUpdate }: OrthostaticPotsScreeningPr
                 </tbody>
               </table>
             </div>
+            <figure className="space-y-2 border-t border-border pt-5">
+              <h4 className="text-sm font-semibold">POTS management pathway</h4>
+              <img
+                src={potsManagementPathway.url}
+                alt="POTS management flowchart covering diagnostic confirmation, first-line lifestyle measures, symptom reassessment, and phenotype-guided medication options"
+                loading="lazy"
+                className="mx-auto h-auto w-full max-w-3xl rounded-sm border border-border"
+              />
+              <figcaption className="text-xs leading-relaxed text-muted-foreground">
+                Medication choices and doses shown are reference information; verify them against current local guidance
+                and individual contraindications.{" "}
+                <a
+                  href={potsManagementPathway.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-medium text-primary underline-offset-4 hover:underline"
+                >
+                  Open full-size image
+                </a>
+              </figcaption>
+            </figure>
           </CardContent>
         </Card>
 
