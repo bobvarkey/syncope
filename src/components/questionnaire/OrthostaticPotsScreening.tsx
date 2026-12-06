@@ -1,9 +1,11 @@
+import { useEffect, useState } from "react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import OhClassification from "@/components/questionnaire/OhClassification";
 import { Activity, AlertTriangle, ClipboardList, Info, ShieldAlert } from "lucide-react";
 import potsManagementPathway from "@/assets/pots-management-pathway.jpeg.asset.json";
 import {
@@ -138,11 +140,44 @@ const OrthostaticPotsScreening = ({ data, onUpdate }: OrthostaticPotsScreeningPr
   const oiSelected = (key: string) => asStringArray(oi[key]);
   const potsSelected = (key: string) => asStringArray(pots[key]);
 
+  const isOhHash = () => {
+    if (typeof window === "undefined") return false;
+    const hash = window.location.hash.replace("#", "");
+    return hash === "orthostatic-hypotension";
+  };
+
+  const [tab, setTab] = useState(() => (isOhHash() ? "oh" : "oi"));
+
+  useEffect(() => {
+    const sync = () => {
+      if (isOhHash()) setTab("oh");
+    };
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+
+  useEffect(() => {
+    if (tab !== "oh" || !isOhHash()) return;
+    document.getElementById("orthostatic-hypotension")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [tab]);
+
   return (
-    <Tabs defaultValue="oi" className="w-full">
-      <TabsList className="grid w-full grid-cols-2">
-        <TabsTrigger value="oi">Orthostatic Intolerance</TabsTrigger>
-        <TabsTrigger value="pots">POTS</TabsTrigger>
+    <div id="orthostatic-hypotension" className="scroll-mt-24">
+      <Tabs value={tab} onValueChange={setTab} className="w-full">
+      <TabsList className="grid w-full grid-cols-3">
+        <TabsTrigger value="oi" className="whitespace-normal px-2 text-xs leading-tight sm:text-sm">
+          Orthostatic Intolerance
+        </TabsTrigger>
+        <TabsTrigger value="pots" className="whitespace-normal px-2 text-xs leading-tight sm:text-sm">
+          POTS
+        </TabsTrigger>
+        <TabsTrigger
+          value="oh"
+          className="whitespace-normal px-2 text-xs leading-tight sm:text-sm"
+          aria-label="Orthostatic hypotension"
+        >
+          OH
+        </TabsTrigger>
       </TabsList>
 
       {/* ───────── Orthostatic intolerance ───────── */}
@@ -521,7 +556,13 @@ const OrthostaticPotsScreening = ({ data, onUpdate }: OrthostaticPotsScreeningPr
           </CardContent>
         </Card>
       </TabsContent>
-    </Tabs>
+
+      {/* ───────── Orthostatic hypotension ───────── */}
+      <TabsContent value="oh" className="space-y-4 pt-4">
+        <OhClassification />
+      </TabsContent>
+      </Tabs>
+    </div>
   );
 };
 
